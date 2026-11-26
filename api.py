@@ -7,9 +7,7 @@ from pydantic import BaseModel, Field
 from groq import Groq, APIConnectionError, APIStatusError, RateLimitError
 
 
-# ============================================================
 # CONFIGURATION
-# ============================================================
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 MODEL_NAME = "openai/gpt-oss-20b"
@@ -19,15 +17,14 @@ client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 app = FastAPI(title="AI Coding Assistant API")
 
 
-# ============================================================
 # CORS CONFIGURATION
-# ============================================================
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
         "http://localhost:5173",
+        "https://coding-ai-ui-xi.vercel.app",
         "https://coding-ai-l4u64aep8-madhu-3a53.vercel.app",
     ],
     allow_credentials=True,
@@ -36,17 +33,13 @@ app.add_middleware(
 )
 
 
-# ============================================================
 # REQUEST MODEL
-# ============================================================
 
 class Question(BaseModel):
     prompt: str = Field(min_length=1, max_length=12000)
 
 
-# ============================================================
 # HEALTH CHECK
-# ============================================================
 
 @app.get("/")
 def health():
@@ -57,9 +50,7 @@ def health():
     }
 
 
-# ============================================================
 # ASK CODING ASSISTANT
-# ============================================================
 
 @app.post("/ask")
 def ask(data: Question):
