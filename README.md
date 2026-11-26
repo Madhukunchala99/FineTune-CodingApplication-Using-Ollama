@@ -1,127 +1,224 @@
-# Fine-Tuned LLaMA Coding Assistant
+# Madhu AI Coding Mentor 🚀
 
-An AI-powered coding assistant built using a React frontend and FastAPI backend, with a TinyLlama 1.1B language model and LoRA-based fine-tuning.
+An AI-powered coding assistant built using React and FastAPI. It helps users understand programming concepts, practice Python, generate code, and improve their programming skills through AI-powered explanations.
 
-## Project Overview
+## 🌐 Live Demo
 
-This project explores the development of a personalized AI coding assistant capable of generating programming solutions using a fine-tuned language model.
+- **Frontend:** https://coding-ai-ui-xi.vercel.app/
+- **Backend API:** https://finetune-codingapplication-using-ollama.onrender.com/
+- **API Documentation:** https://finetune-codingapplication-using-ollama.onrender.com/docs
 
-## Tech Stack
+## ✨ Features
 
-- **Frontend:** React 19
-- **Backend:** FastAPI
-- **Base Model:** TinyLlama 1.1B Chat
-- **Fine-tuning:** LoRA using PEFT
-- **Deep Learning:** PyTorch
-- **Model Framework:** Hugging Face Transformers
-- **Dataset:** JSONL
+- Ask programming questions in natural language.
+- Generate Python programs and code examples.
+- Understand programming concepts through step-by-step explanations.
+- Review code and receive improvement suggestions.
+- Interactive AI chat interface.
+- Markdown-formatted responses and code blocks.
+- Suggested prompts for beginners.
+- Retry functionality for failed requests.
 
-## Project Structure
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, CSS |
+| Backend | Python, FastAPI |
+| AI Integration | Groq API |
+| AI Model | openai/gpt-oss-20b |
+| Model Fine-Tuning Experiments | TinyLlama, Transformers, PEFT, LoRA |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
+
+## 🏗️ System Architecture
+
+```text
+              User
+               |
+               v
+       React Frontend
+          (Vercel)
+               |
+               | HTTP POST /ask
+               v
+        FastAPI Backend
+           (Render)
+               |
+               v
+           Groq API
+               |
+               v
+       AI Generated Response
+               |
+               v
+        React Chat Interface
+```
+
+## 📂 Project Structure
 
 ```text
 FineTune_Application_Using_Ollama/
+│
 ├── api.py
-├── train_phi2.py
 ├── generate_dataset.py
+├── train_phi2.py
 ├── expanded_dataset.jsonl
 ├── requirements.txt
+├── requirements-render.txt
 ├── README.md
+│
 └── coding-ai-ui/
     ├── public/
     ├── src/
+    │   ├── App.js
+    │   ├── App.css
+    │   └── index.js
     └── package.json
 ```
 
-## Features
+## ⚙️ Run Locally
 
-- AI-powered coding assistance
-- React-based user interface
-- FastAPI backend integration
-- Custom dataset preparation
-- LoRA-based model fine-tuning
-- Text generation using TinyLlama
-
-## Installation
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Madhukunchala99/FineTune-CodingApplication-Using-Ollama.git
+
 cd FineTune_Application_Using_Ollama
 ```
 
-### 2. Set up Python environment
+### 2. Backend Setup
+
+Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-Activate on Windows:
+Activate it on Windows:
 
 ```powershell
 venv\Scripts\activate
 ```
 
-### 3. Install Python dependencies
+Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-render.txt
 ```
 
-### 4. Start the backend
+Configure your Groq API key:
+
+```powershell
+$env:GROQ_API_KEY="your_groq_api_key"
+```
+
+Start FastAPI:
 
 ```bash
-uvicorn api:app --reload
+uvicorn api:app --reload --port 8000
 ```
 
-Backend: http://127.0.0.1:8000
+Backend URL:
 
-API documentation: http://127.0.0.1:8000/docs
+```text
+http://127.0.0.1:8000
+```
 
-### 5. Start the frontend
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 3. Frontend Setup
 
 Open another terminal:
 
 ```bash
 cd coding-ai-ui
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start React:
+
+```bash
 npm start
 ```
 
-Frontend: http://localhost:3000
-
-## Model Fine-Tuning
-
-The project uses LoRA (Low-Rank Adaptation) to fine-tune the TinyLlama 1.1B Chat model.
-
-Run:
-
-```bash
-python generate_dataset.py
-python train_phi2.py
-```
-
-The training script saves the fine-tuned adapter and tokenizer in:
+Frontend URL:
 
 ```text
-tinyllama-coding-model/
+http://localhost:3000
 ```
 
-**Note:** The trained model files are not included in this repository. Run the training script to generate them locally before using the fine-tuned model with the API.
+For local development, configure `API_URL` in `src/App.js` to use:
 
-## Future Improvements
+```javascript
+const API_URL = "http://127.0.0.1:8000/ask";
+```
 
-- Improve training dataset quality and size
-- Enhance code generation accuracy
-- Add conversation history
-- Support multiple programming languages
-- Deploy frontend and backend
-- Publish fine-tuned model weights
+For the deployed application, use the Render backend URL.
 
-## Author
+## 🔌 API Endpoints
 
-Harshith Katta
+### GET `/`
 
-## License
+Checks backend health and AI configuration.
 
-To be determined.
+### POST `/ask`
+
+Accepts a user prompt and returns an AI-generated answer.
+
+Request:
+
+```json
+{
+  "prompt": "Write a Python program to check whether a number is prime."
+}
+```
+
+Response:
+
+```json
+{
+  "response": "Generated AI answer..."
+}
+```
+
+## ☁️ Deployment
+
+| Component | Platform |
+|---|---|
+| React Frontend | Vercel |
+| FastAPI Backend | Render |
+| AI Inference | Groq API |
+| Source Code | GitHub |
+
+The backend uses an environment variable named `GROQ_API_KEY`. API credentials are kept on the backend and are not exposed in frontend code.
+
+**Note:** The deployed application currently uses Groq-hosted `openai/gpt-oss-20b` for inference. TinyLlama fine-tuning scripts and experiments are included separately; the fine-tuned checkpoint is not currently used by the live application.
+
+## 🚀 Future Improvements
+
+- Integrate the fine-tuned model into the deployed application.
+- Add persistent chat history.
+- Support additional programming languages.
+- Improve code debugging and review capabilities.
+- Add user authentication.
+- Introduce automated testing and monitoring.
+
+## 👨‍💻 Author
+
+**Madhu Kunchala**
+
+GitHub: https://github.com/Madhukunchala99
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
