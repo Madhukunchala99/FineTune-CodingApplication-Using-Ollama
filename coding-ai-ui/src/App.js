@@ -1,8 +1,10 @@
+
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import "./App.css";
 
-const API_URL = "http://127.0.0.1:8000/ask";
+const API_URL =
+  "https://finetune-codingapplication-using-ollama.onrender.com/ask";
 
 const STARTERS = [
   {
@@ -68,7 +70,7 @@ export default function App() {
       if (!response.ok) {
         setFailure({
           prompt,
-          text: `The backend returned HTTP ${response.status}. Check the FastAPI terminal and try again.`,
+          text: `The backend returned HTTP ${response.status}. Please try again later.`,
         });
         return;
       }
@@ -76,7 +78,10 @@ export default function App() {
       const data = await response.json();
 
       if (typeof data?.response !== "string" || !data.response.trim()) {
-        setFailure({ prompt, text: "The backend returned no answer. Try again." });
+        setFailure({
+          prompt,
+          text: "The backend returned no answer. Try again.",
+        });
         return;
       }
 
@@ -84,7 +89,7 @@ export default function App() {
     } catch {
       setFailure({
         prompt,
-        text: "Could not get a reply. Check that FastAPI is running on port 8000.",
+        text: "Could not connect to the deployed backend. Please check your internet connection and try again.",
       });
     } finally {
       requestInProgress.current = false;
@@ -120,7 +125,9 @@ export default function App() {
       <header className="mentor-header">
         <div className="mentor-brand">
           <span className="mentor-logo" aria-hidden="true">&gt;_</span>
-          <h1>Madhu <span>AI Coding Mentor</span></h1>
+          <h1>
+            Madhu <span>AI Coding Mentor</span>
+          </h1>
         </div>
 
         <button
@@ -144,7 +151,9 @@ export default function App() {
           {chat.length === 0 && (
             <div className="mentor-welcome">
               <h2>What are you coding today?</h2>
-              <p>Ask a question, paste your code, or try a starter prompt.</p>
+              <p>
+                Ask a question, paste your code, or try a starter prompt.
+              </p>
 
               <div className="mentor-starters">
                 {STARTERS.map(({ icon, title, detail, prompt }) => (
@@ -157,7 +166,10 @@ export default function App() {
                       input.current?.focus();
                     }}
                   >
-                    <span className="mentor-starter-icon" aria-hidden="true">
+                    <span
+                      className="mentor-starter-icon"
+                      aria-hidden="true"
+                    >
                       {icon}
                     </span>
                     <strong>{title}</strong>
@@ -169,12 +181,19 @@ export default function App() {
           )}
 
           {chat.map(({ id, sender, text }) => (
-            <article key={id} className={`mentor-turn mentor-turn--${sender}`}>
+            <article
+              key={id}
+              className={`mentor-turn mentor-turn--${sender}`}
+            >
               <span className="mentor-speaker">
                 {sender === "user" ? "You" : "Madhu AI"}
               </span>
               <div className="mentor-bubble">
-                {sender === "ai" ? <ReactMarkdown>{text}</ReactMarkdown> : text}
+                {sender === "ai" ? (
+                  <ReactMarkdown>{text}</ReactMarkdown>
+                ) : (
+                  text
+                )}
               </div>
             </article>
           ))}
@@ -201,6 +220,7 @@ export default function App() {
           )}
 
           <label htmlFor="coding-question">Your question</label>
+
           <div className="mentor-input-row">
             <textarea
               ref={input}
@@ -211,12 +231,15 @@ export default function App() {
               onKeyDown={handleInputKeyDown}
               placeholder="Ask a question or paste your code…"
             />
+
             <button type="submit" disabled={loading || !message.trim()}>
               {loading ? "Sending…" : "Send ↑"}
             </button>
           </div>
 
-          <p className="mentor-shortcut">Enter to send · Shift + Enter for a new line</p>
+          <p className="mentor-shortcut">
+            Enter to send · Shift + Enter for a new line
+          </p>
         </form>
       </main>
     </div>
